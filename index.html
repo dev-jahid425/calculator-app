@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./src/style.css" />
+    <title>calculator-app</title>
+  </head>
+  <body class="bg-slate-100 flex items-center justify-center h-screen">
+    <div
+      class="h-full flex flex-col items-center justify-between p-2 sm-p4 max-w-sm w-full bg-black"
+    >
+      <div class="relative flex-1 w-full">
+        <div
+          id="input"
+          class="absolute w-full h-auto p-6 top-0 right-0 text-right overflow-hidden whitespace-nowrap text-white"
+        ></div>
+
+        <div
+          id="result"
+          class="absolute flex items-center justify-end bottom-10 right-0 p-6 w-full h-auto text-white text-right"
+        ></div>
+      </div>
+      <div class="w-full flex items-center justify-end pr-3 m-2">
+        <button onclick="del()" class="cursor-pointer bg-red-500 rounded-md">
+          del
+        </button>
+      </div>
+      <!-- Buttons -->
+      <div
+        class="w-full mb-2 pt-6 border border-t-emerald-500 grid grid-cols-4 gap-4"
+      >
+        <!-- Row 1 -->
+        <button class="btn">AC</button>
+        <button class="btn">()</button>
+        <button class="btn">%</button>
+        <button class="btn">/</button>
+
+        <!-- Row 2 -->
+        <button class="btn">7</button>
+        <button class="btn">8</button>
+        <button class="btn">9</button>
+        <button class="btn">*</button>
+
+        <button class="btn">4</button>
+        <button class="btn">5</button>
+        <button class="btn">6</button>
+        <button class="btn">-</button>
+
+        <!-- Row 4 -->
+        <button class="btn">1</button>
+        <button class="btn">2</button>
+        <button class="btn">3</button>
+        <button class="btn">+</button>
+
+        <!-- Row 5 -->
+        <button class="btn">+/-</button>
+        <button class="btn">0</button>
+        <button class="btn">.</button>
+        <button class="btn">=</button>
+      </div>
+    </div>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>

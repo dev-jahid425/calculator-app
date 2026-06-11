@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+.btn {
+  @apply bg-gray-200 text-gray-800 text-lg font-semibold py-3 px-3 rounded-lg shadow-md hover:bg-gray-300 transition-colors duration-200;
+}
