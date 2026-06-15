@@ -90,7 +90,6 @@ const adjustFontSize = () => {
   let size = 32; // Reset base size
   inputDiv.style.fontSize = size + "px";
 
-  // Note: Ensure parent layout wrapper has an explicit max-width or clientWidth assigned
   while (
     inputDiv.scrollWidth > inputDiv.parentElement.clientWidth &&
     size > 16
@@ -144,23 +143,18 @@ const handleParentheses = () => {
   adjustFontSize();
 };
 
-// --- Mathematical Expression Parsing (Shunting-Yard Blueprint) ---
-
 const calculate = (expression) => {
   if (!expression || expression === "0") return 0;
 
-  // 1. Sanitize string formulas & formatting translations
   expression = expression.replace(/%/g, "/100");
 
   // Implicit structural multiplication e.g., 2(3+1) -> 2*(3+1)
   expression = expression.replace(/(\d+)\(/g, "$1*(");
   expression = expression.replace(/\)(\d+)/g, ")*$1");
 
-  // 2. Safely tokenize handling floats and negative prefixes
   let tokens = expression.match(/(?:\d+\.?\d*|\+|\-|\*|\/|\(|\))/g);
   if (!tokens) return 0;
 
-  // Refined token processor addressing unary structural negatives
   let cleanTokens = [];
   for (let i = 0; i < tokens.length; i++) {
     let token = tokens[i];
@@ -168,7 +162,6 @@ const calculate = (expression) => {
       token === "-" &&
       (i === 0 || tokens[i - 1] === "(" || OPERATORS.includes(tokens[i - 1]))
     ) {
-      // Look ahead and convert negative numbers explicitly
       cleanTokens.push(Number(token + tokens[i + 1]));
       i++;
     } else {
@@ -180,7 +173,6 @@ const calculate = (expression) => {
   let operatorStack = [];
   const precedence = { "+": 1, "-": 1, "*": 2, "/": 2 };
 
-  // Shunting-yard conversion to Reverse Polish Notation (RPN)
   for (let token of cleanTokens) {
     if (typeof token === "number") {
       outputQueue.push(token);
@@ -246,7 +238,6 @@ const calculate = (expression) => {
   return finalRes !== undefined ? finalRes : "Error";
 };
 
-// --- Event Binding ---
 buttons.forEach((button) => {
   button.addEventListener("click", () => {
     let value = button.innerText.trim();
@@ -277,5 +268,4 @@ buttons.forEach((button) => {
   });
 });
 
-// Setup explicit initial state conditions
 clear();
